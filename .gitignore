@@ -1,0 +1,8 @@
+.env
+
+myvenv/
+chatbot/
+extra/
+
+__pycache__/
+

@@ -3,15 +3,14 @@ from schemas.state import State
 from langgraph.types import Send
 from langchain_core.messages import SystemMessage, HumanMessage
 from src.config import llm
+from prompts.orchestrator import ORCH_SYSTEM
 
 
 def orchestrator(state: State) -> State:
     plan = llm.with_structured_output(Plan).invoke(
         [
             SystemMessage(
-                content=(
-                    "Create a blog plan with 5-7 sections on the following topic."
-                )
+                content=(ORCH_SYSTEM )
             ),
             HumanMessage(content=f"Topic: {state['topic']}"),
         ]

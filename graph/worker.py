@@ -12,6 +12,8 @@ def worker_node(payload: dict) -> dict:
     evidence = [EvidenceItem(**e) for e in payload.get("evidence", [])]
     topic = payload["topic"]
     mode = payload.get("mode", "closed_book")
+    as_of = payload.get("as_of")
+    recency_days = payload.get("recency_days")
 
     bullets_text = "\n- " + "\n- ".join(task.bullets)
 
@@ -34,6 +36,7 @@ def worker_node(payload: dict) -> dict:
                     f"Constraints: {plan.constraints}\n"
                     f"Topic: {topic}\n"
                     f"Mode: {mode}\n\n"
+                    f"As-of: {as_of} (recency_days={recency_days})\n\n"
                     f"Section title: {task.title}\n"
                     f"Goal: {task.goal}\n"
                     f"Target words: {task.target_words}\n"

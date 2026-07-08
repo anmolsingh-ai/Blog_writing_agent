@@ -5,6 +5,7 @@ from graph.worker import worker_node
 from graph.reducer import reducer_node
 from graph.router import router_node, route_next
 from graph.research import research_node
+from datetime import date
 import os
 os.environ["LANGCHAIN_PROJECT"] = "blog-writing-agent"
 
@@ -33,6 +34,8 @@ initial_state = State(
             queries=[],
             evidence=[],
             plan=None,
+            as_of=date.today().isoformat(),
+            recency_days=3650,
             sections=[],
             final=""
 )

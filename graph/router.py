@@ -10,19 +10,26 @@ def router_node(state: State) -> dict:
     decider = llm.with_structured_output(RouterDecision)
     decision = decider.invoke(
         [
-            SystemMessage(
-                content=ROUTER_SYSTEM
-            ),
-            HumanMessage(
-                content=f"Topic: {topic}"
-            ),
+            SystemMessage(content=ROUTER_SYSTEM),
+            HumanMessage(content=f"Topic: {topic}\nAs-of date: {state['as_of']}"),
         ]
     )
+
+    # Set default recency window based on mode
+    if decision.mode == "open_book":
+        recency_days = 7
+    elif decision.mode == "hybrid":
+        recency_days = 45
+    else:
+        recency_days = 3650
+
     return {
-        "need_research": decision.need_research,
+        "needs_research": decision.need_research,
         "mode": decision.mode,
         "queries": decision.queries,
+        "recency_days": recency_days,
     }
+
 def route_next(state: State) -> str:
-    return "research" if state["need_research"] else "orchestrator"
+    return "research" if state["needs_research"] else "orchestrator"
 

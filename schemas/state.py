@@ -14,5 +14,10 @@ class State(TypedDict):
     recency_days: int    # 7 for weekly news, 30 for hybrid, etc.
 
     sections: Annotated[List[tuple[int,str]], operator.add]
+
+    merged_md: str
+    md_with_placeholders: str
+    image_specs: List[dict]
+    
     final: str
     

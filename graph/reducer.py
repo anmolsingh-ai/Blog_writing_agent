@@ -1,10 +1,17 @@
 from schemas.state import State
 
 
-def reducer(state: State) -> dict:
-    title = state['plan'].blog_title
-    body = "\n\n".join(state['sections']).strip()
+def reducer_node(state: State):
 
-    final_md = f"# {title}\n\n{body}\n"
 
-    return {"final": final_md}
+    for i, item in enumerate(state["sections"]):
+        print(f"{i} -> {type(item)} -> {repr(item)}")
+
+    ordered_sections = [
+        md
+        for _, md in sorted(state["sections"], key=lambda x: x[0])
+    ]
+
+    body = " ".join(ordered_sections)
+
+    return {"final": body}

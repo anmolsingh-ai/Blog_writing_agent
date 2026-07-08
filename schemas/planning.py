@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import TypedDict, List, Annotated, Literal
+from typing import Optional, TypedDict, List, Annotated, Literal
 
 class Task(BaseModel):
     id: int
@@ -19,15 +19,33 @@ class Task(BaseModel):
         ...,
         description="Target word count for this section (120–450).",
     )
-    section_type: Literal[
-        "intro", "core", "examples", "checklist", "common_mistakes", "conclusion"
-    ] = Field(
-        ...,
-        description="Use 'common_mistakes' exactly once in the plan.",
-    )
+    tags: List[str] =Field(default_factory=list)
+    requires_research: bool = False
+    requires_citations: bool = False
+    requires_code: bool = False
     
 class Plan(BaseModel):
     blog_title: str
-    audience: str = Field(..., description="Who this blog is for.")
-    tone: str = Field(..., description="Writing tone (e.g., practical, crisp).")
+    audience: str 
+    tone: str 
+    blog_kind: Literal["explainer", "tutorial", "news_roundup", "comparison", "system_design"] = "explainer"
+    constraints: List[str] = Field(default_factory=list)    
     tasks: List[Task]
+
+class EvidenceItem(BaseModel):
+    title: str
+    url: str
+    published_at: Optional[str] = None  
+    snippet: Optional[str] = None
+    source: Optional[str] = None
+
+class RouterDecision(BaseModel):
+    need_research: bool
+    mode: Literal["closed_book", "hybrid", "open_book"]
+    queries: List[str] = Field(default_factory=list)
+
+class EvidencePack(BaseModel):
+    evidence: List[EvidenceItem] = Field(default_factory=list)
+
+
+

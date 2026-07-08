@@ -24,5 +24,5 @@ def router_node(state: State) -> dict:
         "queries": decision.queries,
     }
 def route_next(state: State) -> str:
-    return "research" if state["needs_research"] else "orchestrator"
+    return "research" if state["need_research"] else "orchestrator"
 

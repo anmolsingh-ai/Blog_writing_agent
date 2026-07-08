@@ -5,7 +5,7 @@ from schemas.planning import Plan, EvidenceItem
 class State(TypedDict):
     topic: str
     mode: str
-    needs_research: bool
+    need_research: bool
     queries: List[str]
     evidence:List[EvidenceItem]
     plan: Optional[Plan]
